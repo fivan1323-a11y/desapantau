@@ -11,7 +11,7 @@ Aplikasi ini menggabungkan pencatatan koordinat GNSS langsung dari perangkat den
 ### Fitur Utama
 - **Autentikasi Pengguna (*Firebase Auth*):** Login dan registrasi berbasis *email* dan *password*, dilengkapi *Auth Guard* serta pencatatan identitas pelapor (`reportedBy`).
 - **CRUD Laporan Lokasi *Real-Time*:** Tambah, lihat, ubah status/atribut, dan hapus titik laporan yang tersinkronisasi langsung dengan *Firebase Realtime Database*.
-- **Indikator Kualitas GNSS Otomatis:** Mengklasifikasikan tingkat akurasi sinyal GPS dari `expo-location` menjadi tiga tingkat (*Tinggi* `<= 10 m`, *Sedang* `10–25 m`, dan *Rendah* `> 25 m`).
+- **Indikator Kualitas GNSS Otomatis:** Mengklasifikasikan tingkat akurasi sinyal GPS dari `expo-location` menjadi tiga tingkat (*Tinggi* `<= 10 m`, *Sedang* `10â€“25 m`, dan *Rendah* `> 25 m`).
 - **Daftar Terkelompok & Jarak Terdekat:** Menampilkan laporan menggunakan `SectionList` per kategori, dilengkapi pencarian, filter status, *pull-to-refresh*, perhitungan jarak terdekat dengan rumus *Haversine*, serta tombol rute langsung ke *Google Maps*.
 - **Visualisasi Peta Ganda:** Mendukung peta **LeafletJS** (*WebView* dengan sinkronisasi data aman melalui `postMessage` / `injectJavaScript`) dan **Google Maps API** (*native* `react-native-maps`) dengan warna *marker* sesuai status penanganan.
 - **Dasbor Statistik & Export GeoJSON:** Ringkasan jumlah laporan, prioritas tinggi, rata-rata akurasi GPS, serta fitur ekspor ke format **GeoJSON** (*FeatureCollection*, urutan koordinat `[longitude, latitude]` sesuai RFC 7946) yang siap dibuka di **QGIS** atau **ArcGIS Pro**.
@@ -30,31 +30,31 @@ Aplikasi ini menggabungkan pencatatan koordinat GNSS langsung dari perangkat den
 ### Struktur Folder Utama
 ```text
 desapantau/
-├── src/
-│   ├── app/
-│   │   ├── _layout.tsx             # Root Stack & Auth Guard
-│   │   ├── login.tsx               # Halaman Login
-│   │   ├── register.tsx            # Halaman Register
-│   │   ├── forminputlocation.tsx   # Form tambah laporan + GPS
-│   │   ├── formeditlocation.tsx    # Form edit laporan
-│   │   └── (tabs)/
-│   │       ├── _layout.tsx         # Navigasi Bottom Tabs
-│   │       ├── index.tsx           # Dasbor statistik & Export GeoJSON
-│   │       ├── lokasi.tsx          # Daftar SectionList, filter, rute, edit/hapus
-│   │       ├── mapwebview.tsx      # Peta LeafletJS via WebView
-│   │       ├── mapwebview.web.tsx  # Fallback web LeafletJS
-│   │       ├── gmap.tsx            # Peta Google Maps native
-│   │       └── gmap.web.tsx        # Fallback web Google Maps
-│   ├── components/ui/
-│   │   └── icon-symbol.tsx         # Mapping ikon FontAwesome5
-│   ├── constants/categories.ts     # Definisi kategori, status, prioritas, dan warna
-│   ├── context/AuthContext.tsx     # State autentikasi global
-│   ├── lib/
-│   │   ├── firebase.ts             # Konfigurasi Firebase terpusat
-│   │   └── geo.ts                  # Validasi GNSS, Haversine, dan Export GeoJSON
-│   └── types/location.ts           # Definisi tipe data TypeScript
-├── assets/html/map.html            # Antarmuka peta LeafletJS
-└── screenshots/                    # Tangkapan layar aplikasi & QGIS
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ _layout.tsx             # Root Stack & Auth Guard
+â”‚   â”‚   â”œâ”€â”€ login.tsx               # Halaman Login
+â”‚   â”‚   â”œâ”€â”€ register.tsx            # Halaman Register
+â”‚   â”‚   â”œâ”€â”€ forminputlocation.tsx   # Form tambah laporan + GPS
+â”‚   â”‚   â”œâ”€â”€ formeditlocation.tsx    # Form edit laporan
+â”‚   â”‚   â””â”€â”€ (tabs)/
+â”‚   â”‚       â”œâ”€â”€ _layout.tsx         # Navigasi Bottom Tabs
+â”‚   â”‚       â”œâ”€â”€ index.tsx           # Dasbor statistik & Export GeoJSON
+â”‚   â”‚       â”œâ”€â”€ lokasi.tsx          # Daftar SectionList, filter, rute, edit/hapus
+â”‚   â”‚       â”œâ”€â”€ mapwebview.tsx      # Peta LeafletJS via WebView
+â”‚   â”‚       â”œâ”€â”€ mapwebview.web.tsx  # Fallback web LeafletJS
+â”‚   â”‚       â”œâ”€â”€ gmap.tsx            # Peta Google Maps native
+â”‚   â”‚       â””â”€â”€ gmap.web.tsx        # Fallback web Google Maps
+â”‚   â”œâ”€â”€ components/ui/
+â”‚   â”‚   â””â”€â”€ icon-symbol.tsx         # Mapping ikon FontAwesome5
+â”‚   â”œâ”€â”€ constants/categories.ts     # Definisi kategori, status, prioritas, dan warna
+â”‚   â”œâ”€â”€ context/AuthContext.tsx     # State autentikasi global
+â”‚   â”œâ”€â”€ lib/
+â”‚   â”‚   â”œâ”€â”€ firebase.ts             # Konfigurasi Firebase terpusat
+â”‚   â”‚   â””â”€â”€ geo.ts                  # Validasi GNSS, Haversine, dan Export GeoJSON
+â”‚   â””â”€â”€ types/location.ts           # Definisi tipe data TypeScript
+â”œâ”€â”€ assets/html/map.html            # Antarmuka peta LeafletJS
+â””â”€â”€ screenshots/                    # Tangkapan layar aplikasi & QGIS
 ```
 
 ## Sumber Data
@@ -68,18 +68,18 @@ desapantau/
 
 | Login | Beranda (Statistik) | Beranda (Distribusi & Export) |
 | :---: | :---: | :---: |
-| [https://raw.githubusercontent.com/fivan1323-a11y/desapantau/main/screenshots/login.jpeg] | [https://raw.githubusercontent.com/fivan1323-a11y/desapantau/main/screenshots/beranda1.jpeg] | [https://raw.githubusercontent.com/fivan1323-a11y/desapantau/main/screenshots/beranda2.jpeg] |
+| [screenshots/login.jpeg] | [screenshots/beranda1.jpeg] | [screenshots/beranda2.jpeg] |
 
 | Daftar Laporan (`SectionList`) | Form Input (Informasi & GPS) | Form Input (Klasifikasi & Simpan) |
 | :---: | :---: | :---: |
-| [https://raw.githubusercontent.com/fivan1323-a11y/desapantau/main/screenshots/laporan.jpeg] | [https://raw.githubusercontent.com/fivan1323-a11y/desapantau/main/screenshots/form-input1.jpeg] | [https://raw.githubusercontent.com/fivan1323-a11y/desapantau/main/screenshots/form-input2.jpeg] |
+| [screenshots/laporan.jpeg] | [screenshots/form-input1.jpeg] | [screenshots/form-input2.jpeg] |
 
 | Peta LeafletJS (`WebView`) | Peta Google Maps (`Native`) |
 | :---: | :---: |
-| [https://raw.githubusercontent.com/fivan1323-a11y/desapantau/main/screenshots/peta-leaflet.jpeg] | [https://raw.githubusercontent.com/fivan1323-a11y/desapantau/main/screenshots/peta-gmaps.jpeg] |
+| [screenshots/peta-leaflet.jpeg] | [screenshots/peta-gmaps.jpeg] |
 
 ### Integrasi Export GeoJSON ke QGIS
-[https://raw.githubusercontent.com/fivan1323-a11y/desapantau/main/screenshots/qgis.png]
+[screenshots/qgis.png]
 
 ## Cara Menjalankan Proyek
 
