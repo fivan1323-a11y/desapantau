@@ -68,18 +68,20 @@ desapantau/
 
 | Login | Beranda (Statistik) | Beranda (Distribusi & Export) |
 | :---: | :---: | :---: |
-|  |  |  |
+| &lt;img src=&quot;./screenshots/login.jpeg&quot; alt=&quot;Login&quot; width=&quot;220&quot; /&gt; | &lt;img src=&quot;./screenshots/beranda1.jpeg&quot; alt=&quot;Beranda Statistik&quot; width=&quot;220&quot; /&gt; | &lt;img src=&quot;./screenshots/beranda2.jpeg&quot; alt=&quot;Beranda Distribusi&quot; width=&quot;220&quot; /&gt; |
 
 | Daftar Laporan (`SectionList`) | Form Input (Informasi & GPS) | Form Input (Klasifikasi & Simpan) |
 | :---: | :---: | :---: |
-|  |  |  |
+| &lt;img src=&quot;./screenshots/laporan.jpeg&quot; alt=&quot;Daftar Laporan&quot; width=&quot;220&quot; /&gt; | &lt;img src=&quot;./screenshots/form-input1.jpeg&quot; alt=&quot;Form Input 1&quot; width=&quot;220&quot; /&gt; | &lt;img src=&quot;./screenshots/form-input2.jpeg&quot; alt=&quot;Form Input 2&quot; width=&quot;220&quot; /&gt; |
 
 | Peta LeafletJS (`WebView`) | Peta Google Maps (`Native`) |
 | :---: | :---: |
-|  |  |
+| &lt;img src=&quot;./screenshots/peta-leaflet.jpeg&quot; alt=&quot;Peta LeafletJS&quot; width=&quot;220&quot; /&gt; | &lt;img src=&quot;./screenshots/peta-gmaps.jpeg&quot; alt=&quot;Peta Google Maps&quot; width=&quot;220&quot; /&gt; |
 
 ### Integrasi Export GeoJSON ke QGIS
-
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;./screenshots/qgis.png&quot; alt=&quot;Hasil Export GeoJSON di QGIS&quot; width=&quot;760&quot; /&gt;
+&lt;/p&gt;
 
 ## Cara Menjalankan Proyek
 
