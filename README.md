@@ -68,18 +68,18 @@ desapantau/
 
 | Login | Beranda (Statistik) | Beranda (Distribusi & Export) |
 | :---: | :---: | :---: |
-| [screenshots/login.jpeg] | [screenshots/beranda1.jpeg] | [screenshots/beranda2.jpeg] |
+| ![login.jpeg](screenshots/login.jpeg) | ![beranda1.jpeg](screenshots/beranda1.jpeg) | ![beranda2.jpeg](screenshots/beranda2.jpeg) |
 
 | Daftar Laporan (`SectionList`) | Form Input (Informasi & GPS) | Form Input (Klasifikasi & Simpan) |
 | :---: | :---: | :---: |
-| [screenshots/laporan.jpeg] | [screenshots/form-input1.jpeg] | [screenshots/form-input2.jpeg] |
+| ![laporan.jpeg](screenshots/laporan.jpeg) | ![form-input1.jpeg](screenshots/form-input1.jpeg) | ![form-input2.jpeg](screenshots/form-input2.jpeg) |
 
 | Peta LeafletJS (`WebView`) | Peta Google Maps (`Native`) |
 | :---: | :---: |
-| [screenshots/peta-leaflet.jpeg] | [screenshots/peta-gmaps.jpeg] |
+| ![peta-leaflet.jpeg](screenshots/peta-leaflet.jpeg) | ![peta-gmaps.jpeg](screenshots/peta-gmaps.jpeg) |
 
 ### Integrasi Export GeoJSON ke QGIS
-[screenshots/qgis.png]
+![qgis.png](screenshots/qgis.png)
 
 ## Cara Menjalankan Proyek
 
