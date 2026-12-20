@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>DesaPantau Leaflet Map</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      #map {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          sans-serif;
+        background: #e2e8f0;
+      }
+      .custom-pin {
+        width: 22px;
+        height: 22px;
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+        border: 2.5px solid #ffffff;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .custom-pin::after {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ffffff;
+      }
+      .leaflet-popup-content-wrapper {
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+      }
+      .leaflet-popup-content {
+        margin: 12px 14px;
+        min-width: 215px;
+      }
+      .popup-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0 0 6px;
+        line-height: 1.3;
+      }
+      .popup-meta {
+        font-size: 12px;
+        color: #475569;
+        margin: 3px 0;
+        line-height: 1.4;
+      }
+      .popup-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 7px 0;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        border: 1px solid transparent;
+      }
+      .popup-actions {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #e2e8f0;
+      }
+      .btn {
+        flex: 1;
+        border: none;
+        border-radius: 7px;
+        padding: 6px 8px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-route {
+        background: #0284c7;
+        color: #ffffff;
+      }
+      .btn-edit {
+        background: #fffbeb;
+        color: #b45309;
+        border: 1px solid #fde68a;
+      }
+      .btn-delete {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+      }
+      .legend {
+        position: fixed;
+        left: 10px;
+        bottom: 18px;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 11px;
+        color: #0f172a;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+      }
+      .legend-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 2px 0;
+      }
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1.5px solid #ffffff;
+        box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.15);
+      }
+      .empty-pill {
+        position: fixed;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        background: rgba(15, 23, 42, 0.8);
+        color: #ffffff;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        display: none;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="emptyPill" class="empty-pill">Belum ada titik koordinat valid</div>
+    <div class="legend">
+      <div class="legend-row">
+        <span class="legend-dot" style="background: #dc2626"></span>
+        <span>Perlu Tindak Lanjut</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-dot" style="background: #d97706"></span>
+        <span>Dalam Proses</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-dot" style="background: #16a34a"></span>
+        <span>Teratasi</span>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var DEFAULT_CENTER = [-8.219233, 114.369227];
+        var map = L.map('map', { zoomControl: true }).setView(DEFAULT_CENTER, 13);
+
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap',
+        }).addTo(map);
+
+        var markersLayer = L.layerGroup().addTo(map);
+        var hasFittedOnce = false;
+        var lastPoints = [];
+
+        function escapeHtml(text) {
+          return String(text == null ? '' : text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function postToApp(payload) {
+          if (
+            window.ReactNativeWebView &&
+            typeof window.ReactNativeWebView.postMessage === 'function'
+          ) {
+            window.ReactNativeWebView.postMessage(JSON.stringify(payload));
+          }
+        }
+
+        function getStatusStyle(status) {
+          if (status === 'Teratasi') {
+            return { color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' };
+          }
+          if (status === 'Dalam Proses') {
+            return { color: '#d97706', bg: '#fffbeb', border: '#fde68a' };
+          }
+          return { color: '#dc2626', bg: '#fef2f2', border: '#fecaca' };
+        }
+
+        function createPinIcon(color) {
+          return L.divIcon({
+            className: 'desapantau-marker-wrapper',
+            html:
+              '<div class="custom-pin" style="background:' + color + ';"></div>',
+            iconSize: [24, 24],
+            iconAnchor: [12, 24],
+            popupAnchor: [0, -22],
+          });
+        }
+
+        function buildPopupHtml(point) {
+          var statusStyle = getStatusStyle(point.status);
+          var safeId = escapeHtml(point.id);
+          var gnssColor = escapeHtml(point.gnssColor || '#64748b');
+          var gnssBg = escapeHtml(point.gnssBg || '#f1f5f9');
+          var gnssLabel = escapeHtml(point.gnssLabel || point.accuration || '-');
+
+          return (
+            '<div class="popup-card">' +
+            '<p class="popup-title">' +
+            escapeHtml(point.name) +
+            '</p>' +
+            '<div class="popup-badges">' +
+            '<span class="badge" style="color:' +
+            statusStyle.color +
+            ';background:' +
+            statusStyle.bg +
+            ';border-color:' +
+            statusStyle.border +
+            '">' +
+            escapeHtml(point.status) +
+            '</span>' +
+            '<span class="badge" style="color:' +
+            gnssColor +
+            ';background:' +
+            gnssBg +
+            ';border-color:' +
+            gnssColor +
+            '33">' +
+            escapeHtml(point.accuration || '-') +
+            ' (' +
+            gnssLabel +
+            ')</span>' +
+            '</div>' +
+            '<p class="popup-meta"><strong>Kategori:</strong> ' +
+            escapeHtml(point.category) +
+            '</p>' +
+            '<p class="popup-meta"><strong>Prioritas:</strong> ' +
+            escapeHtml(point.priority) +
+            '</p>' +
+            '<p class="popup-meta"><strong>Dusun:</strong> ' +
+            escapeHtml(point.village || '-') +
+            '</p>' +
+            '<p class="popup-meta"><strong>Koordinat:</strong> ' +
+            escapeHtml(point.coordinates) +
+            '</p>' +
+            '<div class="popup-actions">' +
+            '<button class="btn btn-route" data-action="route" data-id="' +
+            safeId +
+            '">Rute</button>' +
+            '<button class="btn btn-edit" data-action="edit" data-id="' +
+            safeId +
+            '">Edit</button>' +
+            '<button class="btn btn-delete" data-action="delete" data-id="' +
+            safeId +
+            '">Hapus</button>' +
+            '</div>' +
+            '</div>'
+          );
+        }
+
+        function fitAllMarkers() {
+          var bounds = [];
+          for (var i = 0; i < lastPoints.length; i++) {
+            var p = lastPoints[i];
+            if (typeof p.latitude === 'number' && typeof p.longitude === 'number') {
+              bounds.push([p.latitude, p.longitude]);
+            }
+          }
+          if (bounds.length === 1) {
+            map.setView(bounds[0], 16);
+          } else if (bounds.length > 1) {
+            map.fitBounds(bounds, { padding: [48, 48], maxZoom: 17 });
+          } else {
+            map.setView(DEFAULT_CENTER, 13);
+          }
+        }
+
+        // Delegasi event tombol popup ke React Native WebView
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          if (!target || !target.getAttribute) return;
+          var action = target.getAttribute('data-action');
+          var id = target.getAttribute('data-id');
+          if (!action || !id) return;
+
+          if (action === 'route') {
+            postToApp({ type: 'ROUTE_POINT', id: id });
+          } else if (action === 'edit') {
+            postToApp({ type: 'EDIT_POINT', id: id });
+          } else if (action === 'delete') {
+            postToApp({ type: 'DELETE_POINT', id: id });
+          }
+        });
+
+        window.updateDesaPantauPoints = function (points) {
+          markersLayer.clearLayers();
+          lastPoints = Array.isArray(points) ? points : [];
+
+          var validCount = 0;
+          for (var i = 0; i < lastPoints.length; i++) {
+            var point = lastPoints[i];
+            var lat = Number(point.latitude);
+            var lng = Number(point.longitude);
+            if (!isFinite(lat) || !isFinite(lng)) continue;
+
+            var statusStyle = getStatusStyle(point.status);
+            var marker = L.marker([lat, lng], {
+              icon: createPinIcon(statusStyle.color),
+            });
+            marker.bindPopup(buildPopupHtml(point));
+            marker.addTo(markersLayer);
+            validCount += 1;
+          }
+
+          var emptyPill = document.getElementById('emptyPill');
+          if (emptyPill) {
+            emptyPill.style.display = validCount === 0 ? 'block' : 'none';
+          }
+
+          if (!hasFittedOnce && validCount > 0) {
+            hasFittedOnce = true;
+            fitAllMarkers();
+          }
+        };
+
+        window.fitDesaPantauBounds = function () {
+          fitAllMarkers();
+        };
+
+        // Mendukung pengiriman pesan via postMessage (window / document)
+        function handleMessage(event) {
+          try {
+            var data =
+              typeof event.data === 'string'
+                ? JSON.parse(event.data)
+                : event.data;
+            if (!data || typeof data !== 'object') return;
+            if (data.type === 'SET_POINTS') {
+              window.updateDesaPantauPoints(data.points);
+            } else if (data.type === 'FIT_BOUNDS') {
+              fitAllMarkers();
+            }
+          } catch (err) {
+            // Abaikan pesan yang bukan JSON valid
+          }
+        }
+
+        window.addEventListener('message', handleMessage);
+        document.addEventListener('message', handleMessage);
+
+        // Beri tahu React Native bahwa Leaflet siap menerima data titik
+        postToApp({ type: 'MAP_READY' });
+      })();
+    </script>
+  </body>
+</html>
