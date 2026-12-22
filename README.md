@@ -27,35 +27,6 @@ Aplikasi ini menggabungkan pencatatan koordinat GNSS langsung dari perangkat den
 - **Ekspor Berkas:** `expo-file-system` dan `expo-sharing`
 - **Lingkungan Pengembangan:** Antigravity IDE, Visual Studio Code, Android Studio Emulator / Expo Go, Git & GitHub
 
-### Struktur Folder Utama
-```text
-desapantau/
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ app/
-â”‚   â”‚   â”œâ”€â”€ _layout.tsx             # Root Stack & Auth Guard
-â”‚   â”‚   â”œâ”€â”€ login.tsx               # Halaman Login
-â”‚   â”‚   â”œâ”€â”€ register.tsx            # Halaman Register
-â”‚   â”‚   â”œâ”€â”€ forminputlocation.tsx   # Form tambah laporan + GPS
-â”‚   â”‚   â”œâ”€â”€ formeditlocation.tsx    # Form edit laporan
-â”‚   â”‚   â””â”€â”€ (tabs)/
-â”‚   â”‚       â”œâ”€â”€ _layout.tsx         # Navigasi Bottom Tabs
-â”‚   â”‚       â”œâ”€â”€ index.tsx           # Dasbor statistik & Export GeoJSON
-â”‚   â”‚       â”œâ”€â”€ lokasi.tsx          # Daftar SectionList, filter, rute, edit/hapus
-â”‚   â”‚       â”œâ”€â”€ mapwebview.tsx      # Peta LeafletJS via WebView
-â”‚   â”‚       â”œâ”€â”€ mapwebview.web.tsx  # Fallback web LeafletJS
-â”‚   â”‚       â”œâ”€â”€ gmap.tsx            # Peta Google Maps native
-â”‚   â”‚       â””â”€â”€ gmap.web.tsx        # Fallback web Google Maps
-â”‚   â”œâ”€â”€ components/ui/
-â”‚   â”‚   â””â”€â”€ icon-symbol.tsx         # Mapping ikon FontAwesome5
-â”‚   â”œâ”€â”€ constants/categories.ts     # Definisi kategori, status, prioritas, dan warna
-â”‚   â”œâ”€â”€ context/AuthContext.tsx     # State autentikasi global
-â”‚   â”œâ”€â”€ lib/
-â”‚   â”‚   â”œâ”€â”€ firebase.ts             # Konfigurasi Firebase terpusat
-â”‚   â”‚   â””â”€â”€ geo.ts                  # Validasi GNSS, Haversine, dan Export GeoJSON
-â”‚   â””â”€â”€ types/location.ts           # Definisi tipe data TypeScript
-â”œâ”€â”€ assets/html/map.html            # Antarmuka peta LeafletJS
-â””â”€â”€ screenshots/                    # Tangkapan layar aplikasi & QGIS
-```
 
 ## Sumber Data
 
@@ -81,16 +52,6 @@ desapantau/
 ### Integrasi Export GeoJSON ke QGIS
 ![qgis.png](screenshots/qgis.png)
 
-## Cara Menjalankan Proyek
-
-1. Pasang seluruh dependensi:
-   ```bash
-   npm install
-   npx expo install expo-location react-native-webview react-native-maps expo-file-system expo-sharing
-   ```
-2. Pastikan konfigurasi proyek Firebase pribadi Anda telah diatur pada file `src/lib/firebase.ts` dan *Security Rules* *Realtime Database* mengizinkan akses untuk pengguna terautentikasi (`auth != null`).
-3. Jalankan server pengembangan:
-   ```bash
    npx expo start
    ```
    Tekan **`a`** untuk membuka di emulator Android atau pindai *QR Code* menggunakan aplikasi **Expo Go**.
