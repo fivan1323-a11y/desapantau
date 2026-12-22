@@ -52,6 +52,3 @@ Aplikasi ini menggabungkan pencatatan koordinat GNSS langsung dari perangkat den
 ### Integrasi Export GeoJSON ke QGIS
 ![qgis.png](screenshots/qgis.png)
 
-   npx expo start
-   ```
-   Tekan **`a`** untuk membuka di emulator Android atau pindai *QR Code* menggunakan aplikasi **Expo Go**.
